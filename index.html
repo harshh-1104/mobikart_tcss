@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobiKart - Buy Mobile Phones, Accessories and Smart Devices</title>
+  <meta name="description" content="Shop smartphones, 5G phones, mobile accessories, smartwatches and more at MobiKart. Explore deals, comparisons, exchange offers and flexible payment options.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="MobiKart - Buy Mobile Phones, Accessories and Smart Devices">
+  <meta property="og:description" content="Shop smartphones, 5G phones, mobile accessories, smartwatches and more at MobiKart. Explore deals, comparisons, exchange offers and flexible payment options.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.mobikart.demo">
+  <meta property="og:image" content="assets/images/banners/og-image.webp">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MobiKart - Buy Mobile Phones, Accessories and Smart Devices">
+  <meta name="twitter:description" content="Shop smartphones, 5G phones, mobile accessories, smartwatches and more at MobiKart.">
+  <link rel="canonical" href="https://www.mobikart.demo/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeDown: {
+              '0%': { opacity: '0', transform: 'translateY(-20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideLeft: {
+              '0%': { opacity: '0', transform: 'translateX(40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            slideRight: {
+              '0%': { opacity: '0', transform: 'translateX(-40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            zoomIn: {
+              '0%': { opacity: '0', transform: 'scale(0.92)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(100%)' },
+              '100%': { transform: 'translateX(-100%)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+              '50%': { opacity: '0.65', transform: 'scale(1.08)' },
+            },
+            bob: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            glow: {
+              '0%, 100%': { boxShadow: '0 0 0 rgba(37, 99, 235, 0)' },
+              '50%': { boxShadow: '0 0 34px rgba(96, 165, 250, .35)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 600ms ease-out forwards',
+            'fade-down': 'fadeDown 500ms ease-out forwards',
+            'slide-left': 'slideLeft 600ms ease-out forwards',
+            'slide-right': 'slideRight 600ms ease-out forwards',
+            'zoom-in': 'zoomIn 500ms ease-out forwards',
+            'float-slow': 'float 3s ease-in-out infinite',
+            'marquee-slow': 'marquee 14s linear infinite',
+            'pulse-soft': 'pulseSoft 3.2s ease-in-out infinite',
+            'bob-soft': 'bob 2.8s ease-in-out infinite',
+            'glow-soft': 'glow 2.8s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Content stays visible if JavaScript fails. */
+    [data-reveal] { opacity: 1; transform: none; }
+
+    /* JavaScript enables the starting states only after the page is ready. */
+    html.mk-animations-ready [data-reveal] {
+      opacity: 0;
+      transition:
+        opacity 760ms cubic-bezier(.2,.75,.2,1),
+        transform 760ms cubic-bezier(.2,.75,.2,1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    html.mk-animations-ready [data-reveal="up"] { transform: translateY(58px); }
+    html.mk-animations-ready [data-reveal="down"] { transform: translateY(-48px); }
+    html.mk-animations-ready [data-reveal="left"] { transform: translateX(-72px); }
+    html.mk-animations-ready [data-reveal="right"] { transform: translateX(72px); }
+    html.mk-animations-ready [data-reveal="zoom"] { transform: scale(.84); }
+
+    html.mk-animations-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @keyframes heroTextIn {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroMediaIn {
+      0% { opacity: 0; transform: translateX(58px) scale(.9) rotate(3deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes heartPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.38); }
+    }
+
+    @keyframes buttonSuccess {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(.92); }
+    }
+
+    @keyframes promoShine {
+      0% { transform: translateX(-160%) skewX(-18deg); }
+      55%, 100% { transform: translateX(280%) skewX(-18deg); }
+    }
+
+    .hero-title-animation { animation: heroTextIn 620ms ease-out both; }
+    .hero-description-animation { animation: heroTextIn 650ms 120ms ease-out both; }
+    .hero-price-animation { animation: heroTextIn 650ms 220ms ease-out both; }
+    .hero-buttons-animation { animation: heroTextIn 650ms 320ms ease-out both; }
+    .hero-image-animation {
+      animation:
+        heroMediaIn 780ms 120ms cubic-bezier(.16,1,.3,1) both,
+        phoneFloat 3.4s 1s ease-in-out infinite;
+    }
+
+    .heart-pop { animation: heartPop 280ms ease; }
+    .button-success { animation: buttonSuccess 320ms ease; }
+
+    .promo-shine { position: relative; overflow: hidden; isolation: isolate; }
+    .promo-shine::after {
+      content: '';
+      position: absolute;
+      inset: -30% auto -30% -20%;
+      width: 22%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      animation: promoShine 4.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .promo-shine > * { position: relative; z-index: 1; }
+
+    .image-fade { transition: opacity 550ms ease, transform 500ms ease; }
+    .image-loaded { opacity: 1 !important; }
+  </style>
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- ============================================
+       ANNOUNCEMENT BAR
+       ============================================ -->
+  <div id="announcement-bar" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs sm:text-sm py-2 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto overflow-hidden flex items-center justify-center">
+      <p id="announcement-text" class="announcement-slide animate-marquee-slow whitespace-nowrap text-center font-medium">
+        🚚 Free Delivery on orders above ₹999
+      </p>
+      <button id="announcement-close" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors p-1" aria-label="Close announcement">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       TOP UTILITY BAR (Desktop Only)
+       ============================================ -->
+  <div id="top-utility-bar" class="hidden lg:block bg-slate-900 text-slate-400 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 xl:px-8 flex items-center justify-between h-8">
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+          <i class="fa-solid fa-location-dot text-blue-400"></i> Deliver to <strong class="text-slate-200">Mumbai 400001</strong>
+        </span>
+        <span class="text-slate-700">|</span>
+        <a href="support.html" class="hover:text-white transition-colors">Customer Support</a>
+        <a href="track-order.html" class="hover:text-white transition-colors">Track Order</a>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="deals.html" class="hover:text-white transition-colors">
+          <i class="fa-solid fa-fire text-amber-400 mr-1"></i>Offers
+        </a>
+        <a href="#" class="hover:text-white transition-colors">
+          <i class="fa-solid fa-mobile-screen mr-1"></i>Download App
+        </a>
+        <span class="text-slate-700">|</span>
+        <span class="hover:text-white transition-colors cursor-pointer">
+          <i class="fa-solid fa-globe mr-1"></i>EN
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN HEADER
+       ============================================ -->
+  <header id="main-header" data-main-header class="bg-white border-b border-slate-200 sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 xl:px-8">
+
+      <!-- ---- MOBILE HEADER ---- -->
+      <div class="flex lg:hidden items-center justify-between h-14">
+        <!-- Hamburger -->
+        <button id="mobile-menu-btn" class="w-10 h-10 flex items-center justify-center text-slate-700 hover:text-blue-600 transition-colors -ml-2" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-1.5" aria-label="MobiKart Home">
+          <span class="text-xl font-extrabold tracking-tight">
+            <span class="text-blue-600">Mobi</span><span class="text-slate-800">Kart</span>
+          </span>
+        </a>
+
+        <!-- Mobile Actions -->
+        <div class="flex items-center gap-1">
+          <button id="mobile-search-btn" class="w-10 h-10 flex items-center justify-center text-slate-700 hover:text-blue-600 transition-colors" aria-label="Search products">
+            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          </button>
+          <a href="cart.html" class="w-10 h-10 flex items-center justify-center text-slate-700 hover:text-blue-600 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 relative" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping text-lg"></i>
+            <span id="mobile-cart-count" class="hidden absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ---- DESKTOP HEADER ---- -->
+      <div class="hidden lg:flex items-center gap-6 h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="MobiKart Home">
+          <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center">
+            <i class="fa-solid fa-mobile-screen-button text-white text-lg"></i>
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight">
+            <span class="text-blue-600">Mobi</span><span class="text-slate-800">Kart</span>
+          </span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-2xl relative search-wrapper">
+          <form id="desktop-search-form" class="flex" role="search" autocomplete="off">
+            <div class="flex flex-1 border-2 border-slate-200 rounded-xl overflow-hidden focus-within:border-blue-500 transition-all duration-300 focus-within:ring-2 focus-within:ring-blue-500/20 bg-slate-50 hover:bg-white focus-within:bg-white">
+              <select class="bg-transparent text-xs font-medium text-slate-600 pl-3 pr-1 py-2.5 border-r border-slate-200 focus:outline-none cursor-pointer hidden xl:block" aria-label="Search category">
+                <option>All Categories</option>
+                <option>Smartphones</option>
+                <option>Accessories</option>
+                <option>Audio</option>
+                <option>Wearables</option>
+              </select>
+              <input
+                id="desktop-search-input"
+                type="search"
+                placeholder="Search for phones, accessories, brands..."
+                class="flex-1 text-sm px-4 py-2.5 bg-transparent focus:outline-none min-w-0"
+                aria-label="Search products"
+                autocomplete="off"
+              >
+              <button type="submit" class="px-4 bg-blue-600 hover:bg-blue-700 text-white transition-colors shrink-0" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </form>
+          <!-- Search Dropdown -->
+          <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-[420px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Action Icons -->
+        <div class="flex items-center gap-1 shrink-0">
+          <!-- Account -->
+          <a href="login.html" class="flex flex-col items-center justify-center w-16 h-14 rounded-lg hover:bg-slate-50 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 text-slate-600 hover:text-blue-600">
+            <i class="fa-regular fa-user text-xl mb-0.5"></i>
+            <span class="text-[10px] font-medium">Account</span>
+          </a>
+          <!-- Wishlist -->
+          <a href="wishlist.html" class="flex flex-col items-center justify-center w-16 h-14 rounded-lg hover:bg-slate-50 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 text-slate-600 hover:text-blue-600 relative">
+            <i class="fa-regular fa-heart text-xl mb-0.5"></i>
+            <span class="text-[10px] font-medium">Wishlist</span>
+            <span id="wishlist-count" class="hidden absolute top-1 right-2 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 min-w-[18px] rounded-full flex items-center justify-center leading-none">0</span>
+          </a>
+          <!-- Compare -->
+          <a href="compare.html" class="flex flex-col items-center justify-center w-16 h-14 rounded-lg hover:bg-slate-50 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 text-slate-600 hover:text-blue-600 relative">
+            <i class="fa-solid fa-code-compare text-xl mb-0.5"></i>
+            <span class="text-[10px] font-medium">Compare</span>
+            <span id="compare-count" class="hidden absolute top-1 right-2 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 min-w-[18px] rounded-full flex items-center justify-center leading-none">0</span>
+          </a>
+          <!-- Cart -->
+          <a href="cart.html" class="flex flex-col items-center justify-center w-20 h-14 rounded-lg hover:bg-slate-50 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 text-slate-600 hover:text-blue-600 relative">
+            <i class="fa-solid fa-cart-shopping text-xl mb-0.5"></i>
+            <span id="cart-subtotal" class="text-[10px] font-bold text-blue-600">₹0</span>
+            <span id="cart-count" class="hidden absolute top-1 right-3 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 min-w-[18px] rounded-full flex items-center justify-center leading-none">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       NAVIGATION BAR (Desktop Only)
+       ============================================ -->
+  <nav id="main-nav" class="hidden lg:block bg-white border-b border-slate-200 relative z-30">
+    <div class="max-w-7xl mx-auto px-6 xl:px-8">
+      <ul class="flex items-center gap-0.5 text-sm font-medium h-11">
+        <!-- All Categories (Mega-Menu Trigger) -->
+        <li class="mega-menu-trigger relative">
+          <button class="nav-link flex items-center gap-1.5 px-3 h-11 text-slate-700 hover:text-blue-600 transition-colors font-semibold" aria-expanded="false" aria-haspopup="true">
+            <i class="fa-solid fa-grid-2 text-blue-600"></i>
+            All Categories
+            <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-400"></i>
+          </button>
+
+          <!-- Mega-Menu Dropdown -->
+          <div class="mega-menu absolute left-0 top-full bg-white border border-slate-200 rounded-b-2xl shadow-2xl w-[850px] z-50">
+            <div class="grid grid-cols-4 gap-0 p-6">
+              <!-- Column 1: Smartphones -->
+              <div class="pr-6 border-r border-slate-100">
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <i class="fa-solid fa-mobile-screen-button text-blue-600"></i> Smartphones
+                </h3>
+                <div class="mb-4">
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">By Type</p>
+                  <ul class="space-y-1">
+                    <li><a href="products.html?subcategory=5g-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">5G Phones</a></li>
+                    <li><a href="products.html?subcategory=gaming-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Gaming Phones</a></li>
+                    <li><a href="products.html?subcategory=camera-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Camera Phones</a></li>
+                    <li><a href="products.html?subcategory=budget-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Budget Phones</a></li>
+                    <li><a href="products.html?subcategory=premium-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Premium Phones</a></li>
+                    <li><a href="products.html?subcategory=foldable-phones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Foldable Phones</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Popular Brands</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <a href="products.html?brand=apple" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">Apple</a>
+                    <a href="products.html?brand=samsung" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">Samsung</a>
+                    <a href="products.html?brand=oneplus" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">OnePlus</a>
+                    <a href="products.html?brand=xiaomi" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">Xiaomi</a>
+                    <a href="products.html?brand=google" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">Google</a>
+                    <a href="products.html?brand=nothing" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-full px-2.5 py-1 transition-colors">Nothing</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Column 2: Accessories -->
+              <div class="px-6 border-r border-slate-100">
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <i class="fa-solid fa-puzzle-piece text-blue-600"></i> Accessories
+                </h3>
+                <div class="mb-4">
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Protection</p>
+                  <ul class="space-y-1">
+                    <li><a href="products.html?category=mobile-covers" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Cases & Covers</a></li>
+                    <li><a href="products.html?category=screen-protectors" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Screen Protectors</a></li>
+                    <li><a href="products.html?subcategory=lens-protectors" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Camera Lens Guards</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Power & Cables</p>
+                  <ul class="space-y-1">
+                    <li><a href="products.html?category=chargers" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Chargers</a></li>
+                    <li><a href="products.html?category=power-banks" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Power Banks</a></li>
+                    <li><a href="products.html?subcategory=cables" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Cables & Adapters</a></li>
+                    <li><a href="products.html?subcategory=car-chargers" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Car Chargers</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Column 3: Audio & Wearables -->
+              <div class="px-6 border-r border-slate-100">
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <i class="fa-solid fa-headphones text-blue-600"></i> Audio & Wearables
+                </h3>
+                <div class="mb-4">
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Audio</p>
+                  <ul class="space-y-1">
+                    <li><a href="products.html?category=earphones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">True Wireless Earbuds</a></li>
+                    <li><a href="products.html?category=headphones" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Over-Ear Headphones</a></li>
+                    <li><a href="products.html?subcategory=neckbands" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Neckbands</a></li>
+                    <li><a href="products.html?subcategory=speakers" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Bluetooth Speakers</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Wearables</p>
+                  <ul class="space-y-1">
+                    <li><a href="products.html?category=smartwatches" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Smartwatches</a></li>
+                    <li><a href="products.html?subcategory=fitness-bands" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">Fitness Bands</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Column 4: Deals & Offers -->
+              <div class="pl-6">
+                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <i class="fa-solid fa-tags text-blue-600"></i> Deals & Offers
+                </h3>
+                <ul class="space-y-1 mb-5">
+                  <li><a href="deals.html" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5 font-medium">🔥 Today's Deals</a></li>
+                  <li><a href="deals.html#flash-sale" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">⚡ Flash Sale</a></li>
+                  <li><a href="deals.html#clearance" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">🏷️ Clearance Sale</a></li>
+                  <li><a href="deals.html#exchange" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">♻️ Exchange Offers</a></li>
+                  <li><a href="products.html?subcategory=refurbished" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">🔄 Refurbished Phones</a></li>
+                  <li><a href="deals.html#emi" class="text-sm text-slate-600 hover:text-blue-600 transition-colors block py-0.5">💳 No-Cost EMI</a></li>
+                </ul>
+
+                <!-- Featured CTA -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 text-center">
+                  <p class="text-xs font-bold text-blue-700 mb-1">Summer Sale 2026</p>
+                  <p class="text-[11px] text-blue-600 mb-2">Up to 40% Off on Top Brands</p>
+                  <a href="deals.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition-colors">Shop Now</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Banner -->
+            <div class="bg-slate-50 border-t border-slate-100 rounded-b-2xl px-6 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-6 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-truck-fast text-blue-500"></i> Free Delivery</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-green-500"></i> Genuine Products</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate-left text-amber-500"></i> Easy Returns</span>
+              </div>
+              <a href="products.html" class="text-xs text-blue-600 font-semibold hover:text-blue-700 transition-colors">View All Products →</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Nav Links -->
+        <li><a href="products.html?category=smartphones" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">Smartphones</a></li>
+        <li><a href="new-launches.html" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">New Launches <sup class="text-[8px] text-amber-500 font-bold ml-0.5">★</sup></a></li>
+        <li><a href="best-sellers.html" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">Best Sellers</a></li>
+        <li><a href="deals.html" class="nav-link flex items-center h-11 px-3 text-red-600 hover:text-red-700 transition-colors font-semibold">Deals <i class="fa-solid fa-fire text-[10px] ml-0.5"></i></a></li>
+        <li><a href="products.html?category=earphones" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">Accessories</a></li>
+        <li><a href="compare.html" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">Compare</a></li>
+        <li><a href="support.html" class="nav-link flex items-center h-11 px-3 text-slate-700 hover:text-blue-600 transition-colors">Support</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       MOBILE SEARCH OVERLAY
+       ============================================ -->
+  <div id="mobile-search-overlay" class="hidden fixed inset-0 z-50 bg-white flex-col">
+    <div class="flex items-center gap-2 px-4 py-3 border-b border-slate-200">
+      <button id="mobile-search-close" class="w-10 h-10 flex items-center justify-center text-slate-600 -ml-2" aria-label="Close search">
+        <i class="fa-solid fa-arrow-left text-lg"></i>
+      </button>
+      <form class="flex-1" role="search" autocomplete="off">
+        <input
+          id="mobile-search-input"
+          type="search"
+          placeholder="Search phones, accessories, brands..."
+          class="w-full text-sm px-3 py-2.5 bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Search products"
+          autocomplete="off"
+        >
+      </form>
+    </div>
+    <div id="mobile-search-results" class="flex-1 overflow-y-auto"></div>
+  </div>
+
+  <!-- ============================================
+       MOBILE NAVIGATION DRAWER
+       ============================================ -->
+  <div id="mobile-nav-backdrop" class="fixed inset-0 bg-black/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+  
+  <aside id="mobile-nav-drawer" class="fixed inset-y-0 left-0 w-72 max-w-[85%] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-blue-600 to-blue-700">
+      <div>
+        <p class="text-white font-bold text-base">Hello, User</p>
+        <a href="login.html" class="text-blue-200 text-xs hover:text-white transition-colors">Login / Register →</a>
+      </div>
+      <button id="mobile-nav-close" class="w-9 h-9 flex items-center justify-center text-white/80 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Close menu">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto">
+      <ul class="py-2">
+        <!-- Home -->
+        <li>
+          <a href="index.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium">
+            <i class="fa-solid fa-house w-5 text-center text-slate-400"></i> Home
+          </a>
+        </li>
+
+        <!-- Smartphones (Accordion) -->
+        <li>
+          <button data-accordion-toggle="mob-nav-smartphones" class="flex items-center justify-between w-full px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium" aria-expanded="false">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-mobile-screen-button w-5 text-center text-slate-400"></i> Smartphones</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 accordion-arrow transition-transform"></i>
+          </button>
+          <div id="mob-nav-smartphones" data-accordion-content class="hidden bg-slate-50 border-y border-slate-100">
+            <a href="products.html?subcategory=5g-phones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">5G Phones</a>
+            <a href="products.html?subcategory=gaming-phones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Gaming Phones</a>
+            <a href="products.html?subcategory=camera-phones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Camera Phones</a>
+            <a href="products.html?subcategory=budget-phones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Budget Phones</a>
+            <a href="products.html?subcategory=premium-phones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Premium Phones</a>
+            <a href="products.html" class="block px-5 pl-14 py-2.5 text-sm text-blue-600 font-medium">View All →</a>
+          </div>
+        </li>
+
+        <!-- New Launches -->
+        <li>
+          <a href="new-launches.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium">
+            <i class="fa-solid fa-star w-5 text-center text-amber-400"></i> New Launches
+          </a>
+        </li>
+
+        <!-- Best Sellers -->
+        <li>
+          <a href="best-sellers.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium">
+            <i class="fa-solid fa-fire w-5 text-center text-orange-400"></i> Best Sellers
+          </a>
+        </li>
+
+        <!-- Deals (Accordion) -->
+        <li>
+          <button data-accordion-toggle="mob-nav-deals" class="flex items-center justify-between w-full px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium" aria-expanded="false">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-tags w-5 text-center text-red-400"></i> Deals & Offers</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 accordion-arrow transition-transform"></i>
+          </button>
+          <div id="mob-nav-deals" data-accordion-content class="hidden bg-slate-50 border-y border-slate-100">
+            <a href="deals.html" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Today's Deals</a>
+            <a href="deals.html#flash-sale" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Flash Sale</a>
+            <a href="deals.html#exchange" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Exchange Offers</a>
+            <a href="deals.html#emi" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">No-Cost EMI</a>
+          </div>
+        </li>
+
+        <!-- Accessories (Accordion) -->
+        <li>
+          <button data-accordion-toggle="mob-nav-accessories" class="flex items-center justify-between w-full px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium" aria-expanded="false">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-headphones w-5 text-center text-slate-400"></i> Accessories</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 accordion-arrow transition-transform"></i>
+          </button>
+          <div id="mob-nav-accessories" data-accordion-content class="hidden bg-slate-50 border-y border-slate-100">
+            <a href="products.html?category=earphones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Earbuds</a>
+            <a href="products.html?category=headphones" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Headphones</a>
+            <a href="products.html?category=smartwatches" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Smartwatches</a>
+            <a href="products.html?category=power-banks" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Power Banks</a>
+            <a href="products.html?category=chargers" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Chargers</a>
+            <a href="products.html?category=mobile-covers" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Cases & Covers</a>
+          </div>
+        </li>
+
+        <!-- Brands (Accordion) -->
+        <li>
+          <button data-accordion-toggle="mob-nav-brands" class="flex items-center justify-between w-full px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium" aria-expanded="false">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-tag w-5 text-center text-slate-400"></i> Brands</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 accordion-arrow transition-transform"></i>
+          </button>
+          <div id="mob-nav-brands" data-accordion-content class="hidden bg-slate-50 border-y border-slate-100">
+            <a href="products.html?brand=apple" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Apple</a>
+            <a href="products.html?brand=samsung" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Samsung</a>
+            <a href="products.html?brand=oneplus" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">OnePlus</a>
+            <a href="products.html?brand=xiaomi" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Xiaomi</a>
+            <a href="products.html?brand=google" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Google</a>
+            <a href="products.html?brand=realme" class="block px-5 pl-14 py-2.5 text-sm text-slate-600 hover:text-blue-600 transition-colors">Realme</a>
+          </div>
+        </li>
+
+        <!-- Compare -->
+        <li>
+          <a href="compare.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium">
+            <i class="fa-solid fa-code-compare w-5 text-center text-slate-400"></i> Compare Phones
+          </a>
+        </li>
+
+        <li class="border-t border-slate-100 mt-2 pt-2">
+          <p class="px-5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">My Account</p>
+        </li>
+
+        <!-- Login / Register -->
+        <li>
+          <a href="login.html" class="flex items-center gap-3 px-5 py-3 text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">
+            <i class="fa-regular fa-user w-5 text-center"></i> Login / Register
+          </a>
+        </li>
+
+        <!-- Orders -->
+        <li>
+          <a href="orders.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <i class="fa-solid fa-box w-5 text-center text-slate-400"></i> My Orders
+          </a>
+        </li>
+
+        <!-- Wishlist -->
+        <li>
+          <a href="wishlist.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <i class="fa-regular fa-heart w-5 text-center text-slate-400"></i> My Wishlist
+          </a>
+        </li>
+
+        <!-- Track Order -->
+        <li>
+          <a href="track-order.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <i class="fa-solid fa-truck-fast w-5 text-center text-slate-400"></i> Track Order
+          </a>
+        </li>
+
+        <!-- Support -->
+        <li>
+          <a href="support.html" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <i class="fa-solid fa-headset w-5 text-center text-slate-400"></i> Customer Support
+          </a>
+        </li>
+
+        <li class="border-t border-slate-100 mt-2 pt-2">
+          <p class="px-5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">More</p>
+        </li>
+
+        <!-- Location -->
+        <li>
+          <span class="flex items-center gap-3 px-5 py-3 text-sm text-slate-500 cursor-pointer hover:bg-blue-50 transition-colors">
+            <i class="fa-solid fa-location-dot w-5 text-center text-slate-400"></i> Deliver to: Mumbai 400001
+          </span>
+        </li>
+
+        <!-- Download App -->
+        <li>
+          <a href="#" class="flex items-center gap-3 px-5 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+            <i class="fa-solid fa-download w-5 text-center text-slate-400"></i> Download App
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="border-t border-slate-100 px-5 py-4 bg-slate-50">
+      <p class="text-[10px] text-slate-400 text-center">MobiKart © 2026 — Demo E-commerce Store</p>
+    </div>
+  </aside>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content" class="min-h-screen bg-slate-50">
+    <h1 class="sr-only">MobiKart - Buy Mobile Phones, Accessories and Smart Devices</h1>
+
+    <section id="home-hero" class="bg-white" aria-label="Featured MobiKart offers"></section>
+
+    <section id="quick-services" class="bg-white border-y border-slate-200" aria-labelledby="quick-services-title">
+      <h2 id="quick-services-title" class="sr-only">MobiKart service highlights</h2>
+    </section>
+
+    <section id="shop-categories" class="py-10 sm:py-12" aria-labelledby="shop-categories-title"></section>
+
+    <section id="shop-budget" class="py-10 sm:py-12 bg-white border-y border-slate-200" aria-labelledby="shop-budget-title"></section>
+
+    <section id="popular-brands" class="py-10 sm:py-12" aria-labelledby="popular-brands-title"></section>
+
+    <section id="featured-mobiles" class="py-10 sm:py-12 bg-white border-y border-slate-200" aria-labelledby="featured-mobiles-title"></section>
+
+    <section id="promo-offer" class="py-10 sm:py-12" aria-labelledby="promo-offer-title"></section>
+
+    <section id="mobile-accessories" class="py-10 sm:py-12 bg-white border-y border-slate-200" aria-labelledby="mobile-accessories-title"></section>
+
+    <section id="why-choose" class="py-10 sm:py-12" aria-labelledby="why-choose-title"></section>
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="bg-slate-900 text-slate-400 pt-12 lg:pt-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 xl:px-8">
+
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-10 border-b border-slate-800">
+
+        <!-- Column 1: About -->
+        <div class="lg:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-mobile-screen-button text-white text-sm"></i>
+            </div>
+            <span class="text-lg font-extrabold">
+              <span class="text-blue-400">Mobi</span><span class="text-white">Kart</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">India's trusted destination for smartphones, accessories, and wearable tech. Shop genuine products with fast delivery and easy returns.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+            <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-sky-500 rounded-lg flex items-center justify-center transition-colors" aria-label="Twitter"><i class="fa-brands fa-twitter text-sm"></i></a>
+            <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+            <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube text-sm"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Customer Service -->
+        <div>
+          <button data-footer-toggle="footer-customer" class="flex items-center justify-between w-full md:cursor-default" aria-expanded="false">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Customer Service</h3>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-600 accordion-arrow md:hidden"></i>
+          </button>
+          <ul id="footer-customer" data-footer-content class="hidden md:block mt-4 space-y-2.5">
+            <li><a href="contact.html" class="text-sm hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="faq.html" class="text-sm hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="track-order.html" class="text-sm hover:text-white transition-colors">Track Your Order</a></li>
+            <li><a href="return-policy.html" class="text-sm hover:text-white transition-colors">Returns & Replacements</a></li>
+            <li><a href="shipping-policy.html" class="text-sm hover:text-white transition-colors">Shipping Information</a></li>
+            <li><a href="warranty-policy.html" class="text-sm hover:text-white transition-colors">Warranty Policy</a></li>
+            <li><a href="support.html" class="text-sm hover:text-white transition-colors">Help Centre</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Company -->
+        <div>
+          <button data-footer-toggle="footer-company" class="flex items-center justify-between w-full md:cursor-default" aria-expanded="false">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Company</h3>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-600 accordion-arrow md:hidden"></i>
+          </button>
+          <ul id="footer-company" data-footer-content class="hidden md:block mt-4 space-y-2.5">
+            <li><a href="about.html" class="text-sm hover:text-white transition-colors">About MobiKart</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors">Sell on MobiKart</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors">Press & Media</a></li>
+            <li><a href="#" class="text-sm hover:text-white transition-colors">Affiliate Program</a></li>
+            <li><a href="privacy-policy.html" class="text-sm hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="terms.html" class="text-sm hover:text-white transition-colors">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Popular Categories -->
+        <div>
+          <button data-footer-toggle="footer-categories" class="flex items-center justify-between w-full md:cursor-default" aria-expanded="false">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Popular Categories</h3>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-600 accordion-arrow md:hidden"></i>
+          </button>
+          <ul id="footer-categories" data-footer-content class="hidden md:block mt-4 space-y-2.5">
+            <li><a href="products.html?category=smartphones" class="text-sm hover:text-white transition-colors">Smartphones</a></li>
+            <li><a href="products.html?subcategory=5g-phones" class="text-sm hover:text-white transition-colors">5G Phones</a></li>
+            <li><a href="products.html?subcategory=gaming-phones" class="text-sm hover:text-white transition-colors">Gaming Phones</a></li>
+            <li><a href="products.html?category=earphones" class="text-sm hover:text-white transition-colors">Wireless Earbuds</a></li>
+            <li><a href="products.html?category=smartwatches" class="text-sm hover:text-white transition-colors">Smartwatches</a></li>
+            <li><a href="products.html?category=power-banks" class="text-sm hover:text-white transition-colors">Power Banks</a></li>
+            <li><a href="products.html?category=mobile-covers" class="text-sm hover:text-white transition-colors">Mobile Cases</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Newsletter & Contact -->
+        <div>
+          <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Stay Updated</h3>
+          <p class="text-sm text-slate-500 mb-3">Subscribe for deals, new launches, and exclusive offers.</p>
+          <form id="newsletter-form" class="flex gap-2 mb-5">
+            <input type="email" placeholder="Your email" required class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 min-w-0" aria-label="Email for newsletter">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:translate-y-0 active:scale-95 shrink-0" aria-label="Subscribe to newsletter">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+
+          <div class="space-y-2">
+            <p class="text-sm text-slate-500 flex items-center gap-2">
+              <i class="fa-solid fa-phone text-blue-400 w-4"></i> 1800-123-4567 (Toll Free)
+            </p>
+            <p class="text-sm text-slate-500 flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-blue-400 w-4"></i> support@mobikart.demo
+            </p>
+            <p class="text-sm text-slate-500 flex items-center gap-2">
+              <i class="fa-solid fa-clock text-blue-400 w-4"></i> Mon-Sat: 9AM-9PM IST
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="py-8 border-b border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-truck-fast text-blue-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">Free Delivery</p>
+              <p class="text-[10px] text-slate-500">Orders above ₹999</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield-halved text-green-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">100% Genuine</p>
+              <p class="text-[10px] text-slate-500">Authentic products</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-rotate-left text-amber-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">7-Day Returns</p>
+              <p class="text-[10px] text-slate-500">Easy replacements</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-lock text-purple-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">Secure Payments</p>
+              <p class="text-[10px] text-slate-500">256-bit encryption</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-headset text-sky-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">24/7 Support</p>
+              <p class="text-[10px] text-slate-500">Always here to help</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-money-bill-wave text-emerald-400"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-white">No-Cost EMI</p>
+              <p class="text-[10px] text-slate-500">Easy installments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods & App Download -->
+      <div class="py-6 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-800">
+        <!-- Payment Methods -->
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="text-xs text-slate-500 font-medium mr-2">Payment Methods:</span>
+          <div class="flex items-center gap-2">
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="Visa">
+              <i class="fa-brands fa-cc-visa text-xl text-slate-400"></i>
+            </div>
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="Mastercard">
+              <i class="fa-brands fa-cc-mastercard text-xl text-slate-400"></i>
+            </div>
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="American Express">
+              <i class="fa-brands fa-cc-amex text-xl text-slate-400"></i>
+            </div>
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="PayPal">
+              <i class="fa-brands fa-cc-paypal text-xl text-slate-400"></i>
+            </div>
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="Google Pay">
+              <i class="fa-brands fa-google-pay text-xl text-slate-400"></i>
+            </div>
+            <div class="bg-slate-800 rounded-md px-2.5 py-1.5 flex items-center justify-center" title="Apple Pay">
+              <i class="fa-brands fa-apple-pay text-xl text-slate-400"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- App Download -->
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-500 font-medium">Download App:</span>
+          <a href="#" class="bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 transition-colors" aria-label="Download on App Store">
+            <i class="fa-brands fa-apple text-white text-lg"></i>
+            <div>
+              <p class="text-[8px] text-slate-500 leading-none">Download on the</p>
+              <p class="text-xs text-white font-medium leading-tight">App Store</p>
+            </div>
+          </a>
+          <a href="#" class="bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 transition-colors" aria-label="Get it on Google Play">
+            <i class="fa-brands fa-google-play text-white text-lg"></i>
+            <div>
+              <p class="text-[8px] text-slate-500 leading-none">Get it on</p>
+              <p class="text-xs text-white font-medium leading-tight">Google Play</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <p>© 2026 MobiKart. All rights reserved. <span class="text-slate-700">|</span> This is a demo e-commerce website.</p>
+        <div class="flex items-center gap-4">
+          <a href="privacy-policy.html" class="hover:text-white transition-colors">Privacy</a>
+          <a href="terms.html" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       BACK TO TOP BUTTON
+       ============================================ -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 w-11 h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg flex items-center justify-center z-40 transition-all duration-300 opacity-0 scale-75 pointer-events-none" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- ============================================
+       TOAST NOTIFICATION CONTAINER
+       ============================================ -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none" aria-live="polite">
+  </div>
+
+  <!-- ============================================
+       SCRIPTS
+       ============================================ -->
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+
+</body>
+</html>

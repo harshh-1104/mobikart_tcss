@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-label="Blue smartphone">
+  <rect width="260" height="260" rx="22" fill="#eff6ff"/>
+  <rect x="82" y="24" width="96" height="212" rx="22" fill="#0f172a"/>
+  <rect x="91" y="37" width="78" height="186" rx="15" fill="#2563eb"/>
+  <circle cx="130" cy="102" r="34" fill="#93c5fd"/>
+  <path d="M108 158h44M116 178h28" stroke="#dbeafe" stroke-width="9" stroke-linecap="round"/>
+</svg>

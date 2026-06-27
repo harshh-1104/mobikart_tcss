@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" role="img" aria-label="Fast charger">
+  <rect width="180" height="140" rx="18" fill="#eff6ff"/>
+  <rect x="58" y="42" width="64" height="70" rx="12" fill="#2563eb"/>
+  <path d="M76 42V26M104 42V26" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M95 58 78 82h18l-10 24 23-32H91z" fill="#fff"/>
+</svg>

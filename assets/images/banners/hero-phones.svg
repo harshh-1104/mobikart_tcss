@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="Collection of modern smartphones">
+<defs>
+ <linearGradient id="hbg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+ <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+ <linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+ <linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+ <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="28" stdDeviation="22" flood-color="#0f172a" flood-opacity=".28"/></filter>
+</defs>
+<rect width="760" height="500" rx="42" fill="url(#hbg)"/>
+<circle cx="620" cy="86" r="90" fill="#fff" opacity=".35"/><circle cx="115" cy="420" r="120" fill="#fff" opacity=".22"/>
+<g filter="url(#sh)" transform="translate(110 86) rotate(-14 110 180)"><rect width="220" height="370" rx="42" fill="#0f172a"/><rect x="13" y="14" width="194" height="342" rx="31" fill="url(#s2)"/><rect x="82" y="24" width="58" height="9" rx="5" fill="#111827"/><circle cx="110" cy="222" r="62" fill="#fff" opacity=".14"/><path d="M46 274c45-101 104-148 158-173" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".28"/></g>
+<g filter="url(#sh)" transform="translate(300 48)"><rect width="230" height="410" rx="45" fill="#0f172a"/><rect x="14" y="15" width="202" height="380" rx="34" fill="url(#s1)"/><rect x="87" y="26" width="58" height="9" rx="5" fill="#0f172a"/><circle cx="115" cy="230" r="70" fill="#fff" opacity=".16"/><path d="M53 290c52-118 112-168 166-194" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".3"/></g>
+<g filter="url(#sh)" transform="translate(520 93) rotate(13 90 165)"><rect width="184" height="335" rx="36" fill="#0f172a"/><rect x="12" y="13" width="160" height="309" rx="27" fill="url(#s3)"/><rect x="67" y="23" width="50" height="8" rx="4" fill="#0f172a"/><circle cx="92" cy="195" r="55" fill="#fff" opacity=".16"/></g>
+</svg>
